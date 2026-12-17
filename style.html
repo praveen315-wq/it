@@ -1,0 +1,220 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080808;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    color: red;
+    font-weight: 900;
+    font-size: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: red;
+}
+
+.hero {
+    height: 90vh;
+    min-height: 550px;
+    background:
+    radial-gradient(circle, #521111, #160707 55%, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 2px solid rgba(255,0,0,.15);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    color: #ff3333;
+    letter-spacing: 7px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 10vw, 110px);
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.hero h2 {
+    font-size: clamp(45px, 8vw, 85px);
+    color: #e00000;
+    letter-spacing: 10px;
+    text-shadow: 0 0 25px red;
+}
+
+.description {
+    color: #ccc;
+    margin: 25px 0;
+    letter-spacing: 3px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #d00000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: red;
+    box-shadow: 0 0 25px red;
+}
+
+.story, .heroes, .countdown-section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #f22;
+    margin-bottom: 30px;
+    font-size: 35px;
+}
+
+.story p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2;
+    color: #aaa;
+}
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #251010, #101010);
+    border: 1px solid #551111;
+    width: 230px;
+    padding: 35px 20px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px #bb0000;
+}
+
+.character-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #ff3939;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #aaa;
+}
+
+#countdown {
+    font-size: clamp(25px, 5vw, 45px);
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 20px red;
+}
+
+footer {
+    text-align: center;
+    background: #111;
+    padding: 35px;
+    color: #777;
+}
+
+footer h3 {
+    color: red;
+    margin-bottom: 12px;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 4%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 10px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+}
