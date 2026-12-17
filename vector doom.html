@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOOMSDAY - The End</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #350000, #080000 65%, #000);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    padding: 45px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 80px);
+    color: #ff2020;
+    text-shadow: 0 0 15px red, 0 0 35px darkred;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px red; }
+    to { text-shadow: 0 0 35px orange, 0 0 60px red; }
+}
+
+.subtitle {
+    color: #ffaaaa;
+    margin-top: 15px;
+    letter-spacing: 4px;
+}
+
+.earth {
+    width: 200px;
+    height: 200px;
+    margin: 45px auto;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, #76cfff, #06345e 55%, #000);
+    box-shadow: 0 0 35px #ff3b00,
+                inset -25px -15px 40px #000;
+    animation: rotate 8s linear infinite;
+    position: relative;
+}
+
+.earth::after {
+    content: "🌍";
+    font-size: 145px;
+    position: absolute;
+    top: 15px;
+    left: 25px;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.countdown {
+    font-size: 28px;
+    color: #ff4444;
+    margin: 25px;
+    font-weight: bold;
+}
+
+.message {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #b00000;
+    border: 1px solid red;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 0 20px red;
+}
+
+button:hover {
+    background: red;
+}
+
+.meteor {
+    position: absolute;
+    top: -20px;
+    color: orange;
+    font-size: 25px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    from { transform: translate(0, 0) rotate(45deg); }
+    to { transform: translate(-400px, 100vh) rotate(45deg); }
+}
+
+footer {
+    margin-top: 35px;
+    color: #888;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>DOOMSDAY</h1>
+
+    <p class="subtitle">THE END OF THE WORLD</p>
+
+    <div class="earth"></div>
+
+    <h2>⏳ FINAL COUNTDOWN</h2>
+
+    <div class="countdown" id="timer">
+        00 : 00 : 00
+    </div>
+
+    <p class="message">
+        The sky is turning red...<br>
+        The Earth is shaking...<br>
+        Humanity faces its greatest challenge.
+    </p>
+
+    <button onclick="showMessage()">
+        DISCOVER YOUR FATE
+    </button>
+
+    <footer>
+        FICTIONAL DOOMSDAY EXPERIENCE
+    </footer>
+
+</div>
+
+<script>
+
+// Fictional countdown: 1 day from page opening
+let endTime = Date.now() + 24 * 60 * 60 * 1000;
+
+function updateTimer() {
+    let distance = endTime - Date.now();
+
+    let hours = Math.floor(distance / 3600000);
+    let minutes = Math.floor((distance % 3600000) / 60000);
+    let seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("timer").innerHTML =
+        String(hours).padStart(2, '0') + " : " +
+        String(minutes).padStart(2, '0') + " : " +
+        String(seconds).padStart(2, '0');
+
+    if (distance <= 0) {
+        document.getElementById("timer").innerHTML = "THE END";
+    }
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+function showMessage() {
+    alert("🔥 HUMANITY'S FUTURE IS IN YOUR HANDS! 🌍");
+}
+
+// Meteor animation
+function createMeteor() {
+    let meteor = document.createElement("div");
+    meteor.className = "meteor";
+    meteor.innerHTML = "☄️";
+
+    meteor.style.left = Math.random() * 100 + "vw";
+    meteor.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    document.body.appendChild(meteor);
+
+    setTimeout(() => meteor.remove(), 6000);
+}
+
+setInterval(createMeteor, 500);
+
+</script>
+
+</body>
+</html>
