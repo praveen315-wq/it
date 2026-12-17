@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVENGERS DOOMSDAY</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050509;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    background:
+    linear-gradient(to bottom, rgba(0,0,0,.35), #050509),
+    radial-gradient(circle at center, #531000, #100509 55%, #000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 15px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 10vw, 100px);
+    color: #ff2929;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px red, 0 0 50px darkred;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px red; }
+    to { text-shadow: 0 0 40px orange, 0 0 70px red; }
+}
+
+.hero h2 {
+    font-size: clamp(20px, 4vw, 35px);
+    letter-spacing: 8px;
+    margin-top: 10px;
+    color: #ddd;
+}
+
+.tagline {
+    color: #ff5555;
+    margin-top: 25px;
+    letter-spacing: 3px;
+}
+
+.btn {
+    margin-top: 35px;
+    padding: 15px 35px;
+    background: #b00000;
+    border: 2px solid red;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 5px;
+    text-decoration: none;
+    box-shadow: 0 0 20px red;
+}
+
+.btn:hover {
+    background: red;
+}
+
+section {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #ff3333;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.about {
+    max-width: 800px;
+    margin: auto;
+    color: #bbb;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.characters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: linear-gradient(145deg, #260909, #101015);
+    padding: 30px 15px;
+    border: 1px solid #681818;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px red;
+}
+
+.card .emoji {
+    font-size: 55px;
+}
+
+.card h3 {
+    color: #ff4444;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #aaa;
+}
+
+.countdown {
+    font-size: clamp(25px, 6vw, 45px);
+    color: #ff3030;
+    margin: 25px;
+    text-shadow: 0 0 20px red;
+}
+
+.warning {
+    color: #888;
+    margin-top: 15px;
+}
+
+footer {
+    background: #100505;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+
+.stars {
+    position: fixed;
+    color: #ff5555;
+    animation: starFall 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes starFall {
+    from { transform: translateY(-10vh); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <h1>AVENGERS</h1>
+    <h2>DOOMSDAY</h2>
+
+    <p class="tagline">
+        THE END IS COMING...
+    </p>
+
+    <a href="#story" class="btn">
+        ENTER THE MULTIVERSE
+    </a>
+
+</div>
+
+<section id="story">
+
+    <h2>THE DOOMSDAY EVENT</h2>
+
+    <p class="about">
+        A new threat rises across the Marvel Multiverse.
+        Heroes must unite against an unimaginable danger.
+        The fate of countless worlds hangs in the balance.
+        Prepare for the ultimate battle!
+    </p>
+
+</section>
+
+<section>
+
+    <h2>HEROES & VILLAINS</h2>
+
+    <div class="characters">
+
+        <div class="card">
+            <div class="emoji">🦾</div>
+            <h3>IRON MAN</h3>
+            <p>The legendary armored hero.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⚡</div>
+            <h3>THOR</h3>
+            <p>The God of Thunder.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🛡️</div>
+            <h3>CAPTAIN AMERICA</h3>
+            <p>The symbol of courage.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💀</div>
+            <h3>DOCTOR DOOM</h3>
+            <p>The mysterious powerful enemy.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>THE FINAL COUNTDOWN</h2>
+
+    <div class="countdown" id="timer">
+        LOADING...
+    </div>
+
+    <p class="warning">
+        Fan-made countdown demonstration.
+    </p>
+
+</section>
+
+<footer>
+    <p>MARVEL FAN-MADE WEBSITE</p>
+    <p>AVENGERS: DOOMSDAY | 2026</p>
+</footer>
+
+<script>
+
+// Countdown demonstration
+// Change this date to your preferred target date.
+const targetDate = new Date("December 18, 2026 00:00:00").getTime();
+
+function countdown() {
+
+    let now = new Date().getTime();
+    let distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("timer").innerHTML =
+        "THE COUNTDOWN IS OVER!";
+        return;
+    }
+
+    let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    let minutes = Math.floor((distance / (1000 * 60)) % 60);
+    let seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+    days + "D : " + hours + "H : " +
+    minutes + "M : " + seconds + "S";
+}
+
+setInterval(countdown, 1000);
+countdown();
+
+// Falling cosmic particles
+function createStar() {
+
+    let star = document.createElement("div");
+
+    star.className = "stars";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration =
+    (2 + Math.random() * 5) + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 7000);
+}
+
+setInterval(createStar, 300);
+
+</script>
+
+</body>
+</html>
